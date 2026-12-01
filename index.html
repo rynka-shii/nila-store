@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NILA STORE - Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="logo">NILA<span>STORE</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Produk</a>
+            <a href="#about">Tentang</a>
+        </nav>
+
+        <button class="cart-button" onclick="toggleCart()">
+            🛒 Keranjang
+            <span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tagline">NEW COLLECTION 2026</span>
+            <h1>Upgrade Your<br><span>Daily Style</span></h1>
+            <p>
+                Temukan koleksi fashion terbaik untuk menemani
+                aktivitas dan gaya sehari-harimu.
+            </p>
+            <a href="#products" class="primary-button">
+                Belanja Sekarang →
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+                alt="Fashion Collection"
+            >
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+        <div>
+            <span>🚚</span>
+            <h3>Pengiriman Aman</h3>
+            <p>Pesanan dikirim dengan aman.</p>
+        </div>
+        <div>
+            <span>✨</span>
+            <h3>Produk Berkualitas</h3>
+            <p>Fashion pilihan dengan kualitas terbaik.</p>
+        </div>
+        <div>
+            <span>💬</span>
+            <h3>Customer Service</h3>
+            <p>Mudah menghubungi penjual.</p>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main class="products-section" id="products">
+
+        <div class="section-heading">
+            <div>
+                <span class="tagline">OUR COLLECTION</span>
+                <h2>Produk Pilihan</h2>
+                <p>Temukan produk favoritmu.</p>
+            </div>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="product-controls">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Cari produk..."
+            >
+
+            <select id="category-filter">
+                <option value="all">Semua Kategori</option>
+                <option value="baju">Baju</option>
+                <option value="celana">Celana</option>
+                <option value="sepatu">Sepatu</option>
+                <option value="aksesoris">Aksesoris</option>
+            </select>
+        </div>
+
+        <!-- PRODUCT LIST -->
+        <div class="product-grid" id="product-list">
+            <!-- Produk dibuat menggunakan JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div>
+            <span class="tagline">ABOUT US</span>
+            <h2>Style Is A Way<br>To Express Yourself.</h2>
+            <p>
+                NILA STORE menyediakan berbagai pilihan fashion
+                modern untuk menunjang penampilan sehari-hari.
+                Temukan gaya terbaikmu bersama kami.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>NILA<span>STORE.</span></h2>
+        <p>© 2026 NILA STORE. All Rights Reserved.</p>
+    </footer>
+
+    <!-- CART OVERLAY -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button onclick="toggleCart()" class="close-button">✕</button>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <!-- Isi keranjang dari JavaScript -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <strong id="cart-total">Rp0</strong>
+            </div>
+
+            <button class="checkout-button" onclick="openCheckout()">
+                Checkout Sekarang
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeDetail()">✕</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-box checkout-box">
+            <button class="modal-close" onclick="closeCheckout()">✕</button>
+
+            <h2>Checkout Pesanan</h2>
+            <p>Lengkapi data berikut untuk melanjutkan pesanan.</p>
+
+            <form id="checkout-form">
+                <label for="customer-name">Nama Lengkap</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Masukkan nama"
+                    required
+                >
+
+                <label for="customer-phone">Nomor HP</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="08xxxxxxxxxx"
+                    required
+                >
+
+                <label for="customer-address">Alamat Lengkap</label>
+                <textarea
+                    id="customer-address"
+                    placeholder="Masukkan alamat pengiriman"
+                    required
+                ></textarea>
+
+                <label for="customer-note">Catatan (Opsional)</label>
+                <textarea
+                    id="customer-note"
+                    placeholder="Catatan tambahan..."
+                ></textarea>
+
+                <button type="submit" class="checkout-button">
+                    Pesan via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
